@@ -1,160 +1,398 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JS Express — Kirim Cepat, Usaha Melesat</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+:root {
+  --bg-main: #0b0f19;
+  --bg-surface: #131a2a;
+  --bg-alt: #0f1524;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #eab308;
+  --accent-hover: #ca8a04;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 12px;
+}
 
-  <!-- Header Utama -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-container">
-      
-      <!-- Zona Kiri: Identitas Merek -->
-      <a href="#" class="brand-logo" aria-label="Beranda JS Express">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-text">JS <strong>EXPRESS</strong></span>
-      </a>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-      <!-- Zona Tengah: Navigasi Utama (Desktop) -->
-      <nav class="desktop-nav" aria-label="Navigasi Utama">
-        <ul class="nav-list">
-          <li class="nav-item has-dropdown">
-            <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              Layanan
-              <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <ul class="dropdown-menu">
-              <li><a href="#layanan-reguler">Pengiriman Reguler</a></li>
-              <li><a href="#layanan-kilat">Pengiriman Kilat (Same Day)</a></li>
-              <li><a href="#layanan-kargo">Kargo &amp; Logistik Usaha</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a href="#cek-tarif" class="nav-link">Cek Tarif</a></li>
-          <li class="nav-item"><a href="#lacak-paket" class="nav-link">Lacak Paket</a></li>
-          <li class="nav-item"><a href="#tentang-kami" class="nav-link">Tentang Kami</a></li>
-        </ul>
-      </nav>
+html {
+  scroll-behavior: smooth;
+}
 
-      <!-- Zona Kanan: Utilitas & Konversi -->
-      <div class="header-actions">
-        <!-- Pengalih Bahasa (Desktop) -->
-        <div class="lang-switch" aria-label="Pilih Bahasa">
-          <a href="#" class="lang-option active">ID</a>
-          <span class="lang-divider">|</span>
-          <a href="#" class="lang-option">EN</a>
-        </div>
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
 
-        <!-- Tombol CTA Utama (Desktop) -->
-        <a
-          href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-cta desktop-cta"
-        >
-          Hubungi WhatsApp
-        </a>
+.container {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
 
-        <!-- Tombol CTA Mini (Mobile) -->
-        <a
-          href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-cta mobile-cta"
-          aria-label="Hubungi via WhatsApp"
-        >
-          Hubungi
-        </a>
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
 
-        <!-- Tombol Hamburger (Mobile) -->
-        <button
-          type="button"
-          class="hamburger-btn"
-          id="hamburgerBtn"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="mobileDrawer"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
 
-    </div>
-  </header>
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
 
-  <!-- Latar Belakang Gelap saat Drawer Terbuka -->
-  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+.logo span {
+  color: var(--accent);
+}
 
-  <!-- Navigation Drawer (Mobile) -->
-  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <span class="brand-text">JS <strong>EXPRESS</strong></span>
-      <button type="button" class="close-drawer-btn" id="closeDrawerBtn" aria-label="Tutup menu navigasi">
-        &times;
-      </button>
-    </div>
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
 
-    <nav class="drawer-nav" aria-label="Navigasi Mobile">
-      <ul class="drawer-list">
-        <li class="drawer-item">
-          <button type="button" class="drawer-link accordion-toggle" aria-expanded="false">
-            <span>Layanan</span>
-            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <ul class="accordion-panel">
-            <li><a href="#layanan-reguler" class="drawer-sublink">Pengiriman Reguler</a></li>
-            <li><a href="#layanan-kilat" class="drawer-sublink">Pengiriman Kilat (Same Day)</a></li>
-            <li><a href="#layanan-kargo" class="drawer-sublink">Kargo &amp; Logistik Usaha</a></li>
-          </ul>
-        </li>
-        <li class="drawer-item"><a href="#cek-tarif" class="drawer-link">Cek Tarif</a></li>
-        <li class="drawer-item"><a href="#lacak-paket" class="drawer-link">Lacak Paket</a></li>
-        <li class="drawer-item"><a href="#tentang-kami" class="drawer-link">Tentang Kami</a></li>
-      </ul>
-    </nav>
+.nav-links a:not(.btn) {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
 
-    <div class="drawer-footer">
-      <div class="drawer-meta">
-        <div class="drawer-lang">
-          <span>Bahasa:</span>
-          <a href="#" class="active">ID</a> | <a href="#">EN</a>
-        </div>
-        <p class="drawer-hours">Operasional: Senin – Sabtu, 08.00 – 20.00 WIB</p>
-      </div>
+.nav-links a:not(.btn):hover {
+  color: var(--text-main);
+}
 
-      <a
-        href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-cta drawer-cta"
-      >
-        Hubungi WhatsApp Sekarang
-      </a>
-    </div>
-  </aside>
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
 
-  <!-- Area Konten Contoh -->
-  <main class="demo-content">
-    <h1>Kirim Cepat, Usaha Melesat!</h1>
-    <p>Konten utama website Anda dimulai tepat di bawah header ini.</p>
-  </main>
+.btn-primary {
+  background-color: var(--accent);
+  color: #0b0f19;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
-</footer>
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
 
-</body>
-</html>
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.nav-cta {
+  padding: 0.55rem 1.2rem;
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-main);
+  transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+  padding: 6rem 0 5rem;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Sections & Grid */
+.section {
+  padding: 5rem 0;
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234, 179, 8, 0.4);
+}
+
+.card-icon {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.stat-item h3 {
+  font-size: 2.25rem;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.stat-item p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Contact */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--text-muted);
+}
+
+.contact-list strong {
+  color: var(--text-main);
+}
+
+.contact-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text-main);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: var(--bg-surface);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .grid-3,
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
