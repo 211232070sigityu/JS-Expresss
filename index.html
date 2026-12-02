@@ -1,189 +1,159 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JS Express – Kirim Cepat - Sampai Selamat</title>
-<meta name="description" content="Brand Identity JS Express: jasa pengangkutan dan pergudangan yang cepat, aman, dan tepercaya. Tugas 1 Strategy Brand Communication, Universitas Dian Nusantara.">
-<meta property="og:title" content="JS Express – Kirim cepat, sampai selamat">
-<meta property="og:description" content="Identitas awal brand JS Express: nama, logo, tagline, dan karakter.">
-<meta property="og:image" content="assets/poster.jpg">
-<meta name="theme-color" content="#0d0c09">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:ital,wght@0,600;0,800;1,800;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Express — Kirim Cepat, Usaha Melesat</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="nav">
-  <a href="#top" class="nav__brand" aria-label="JS Express, ke atas">
-    <img src="assets/logo-icon.png" alt="" width="26" height="30">
-    <span>JS Express</span>
-  </a>
-  <nav aria-label="Navigasi utama">
-    <a href="#identitas">Layanan</a>
-    <a href="#logo">Karir</a>
-    <a href="#makna">Makna</a>
-    <a href="#karakter">Karakter</a>
-    <a href="#keller">Self-check</a>
-  </nav>
-</header>
+  <!-- Header Utama -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      
+      <!-- Zona Kiri: Identitas Merek -->
+      <a href="#" class="brand-logo" aria-label="Beranda JS Express">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">JS <strong>EXPRESS</strong></span>
+      </a>
 
-<main id="top">
+      <!-- Zona Tengah: Navigasi Utama (Desktop) -->
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+              Layanan
+              <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="#layanan-reguler">Pengiriman Reguler</a></li>
+              <li><a href="#layanan-kilat">Pengiriman Kilat (Same Day)</a></li>
+              <li><a href="#layanan-kargo">Kargo &amp; Logistik Usaha</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#cek-tarif" class="nav-link">Cek Tarif</a></li>
+          <li class="nav-item"><a href="#lacak-paket" class="nav-link">Lacak Paket</a></li>
+          <li class="nav-item"><a href="#tentang-kami" class="nav-link">Tentang Kami</a></li>
+        </ul>
+      </nav>
 
-<section class="hero">
-  <div class="hero__text">
-    <p class="hero__kicker">Jasa pengangkutan dan pergudangan</p>
-    <h1>Kirim cepat,<br>sampai selamat.</h1>
-    <p class="hero__lead">JS Express mengantar paket dengan cepat dan merawatnya sampai diterima utuh, seolah barang milik keluarga sendiri.</p>
-    <div class="hero__cta">
-      <a class="btn" href="#identitas">Lihat identitas brand</a>
-      <a class="btn btn--ghost" href="#kontak">Kontak</a>
-    </div>
-  </div>
-  <figure class="hero__poster">
-    <img src="assets/poster.jpg" alt="Poster JS Express: Kirim cepat, usaha melesat. Kurir berseragam hitam emas memegang paket di samping motor pengantar." width="1200" height="1500">
-  </figure>
-</section>
+      <!-- Zona Kanan: Utilitas & Konversi -->
+      <div class="header-actions">
+        <!-- Pengalih Bahasa (Desktop) -->
+        <div class="lang-switch" aria-label="Pilih Bahasa">
+          <a href="#" class="lang-option active">ID</a>
+          <span class="lang-divider">|</span>
+          <a href="#" class="lang-option">EN</a>
+        </div>
 
-<section id="identitas" class="section">
-  <div class="section__head">
-    <h2>Identitas awal brand</h2>
-    <p>Ringkasan Brand Identity Sheet: satu brand, empat elemen yang saling menjelaskan.</p>
-  </div>
-  <dl class="sheet">
-    <div><dt>Nama brand</dt><dd>JS Express</dd></div>
-    <div><dt>Kategori</dt><dd>Pengangkutan dan pergudangan</dd></div>
-    <div><dt>Target konsumen</dt><dd>Usia 17–60 tahun, semua kalangan</dd></div>
-    <div><dt>Karakter</dt><dd>Cepat, aman, tepercaya</dd></div>
-    <div><dt>Tagline</dt><dd>“Kirim cepat, sampai selamat”</dd></div>
-  </dl>
-</section>
+        <!-- Tombol CTA Utama (Desktop) -->
+        <a
+          href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-cta desktop-cta"
+        >
+          Hubungi WhatsApp
+        </a>
 
-<section id="logo" class="section section--panel">
-  <div class="section__head">
-    <h2>Logo</h2>
-    <p>Logo utama dan versi ikon. Keduanya tetap terbaca saat diperkecil untuk layar smartphone.</p>
-  </div>
+        <!-- Tombol CTA Mini (Mobile) -->
+        <a
+          href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-cta mobile-cta"
+          aria-label="Hubungi via WhatsApp"
+        >
+          Hubungi
+        </a>
 
-  <div class="logo-stage">
-    <div class="logo-card logo-card--dark">
-      <img src="assets/logo-full.png" alt="Logo utama JS Express, since 2026" width="1053" height="348">
-      <span class="logo-card__cap">Logo utama, latar gelap</span>
-    </div>
-    <div class="logo-card logo-card--light">
-      <img src="assets/logo-full.png" alt="Logo utama JS Express pada latar terang" width="1053" height="348">
-      <span class="logo-card__cap">Logo utama, latar terang</span>
-    </div>
-    <div class="logo-card logo-card--dark logo-card--icon">
-      <img src="assets/logo-icon.png" alt="Ikon JS Express" width="300" height="348">
-      <span class="logo-card__cap">Versi ikon</span>
-    </div>
-    <div class="logo-card logo-card--dark logo-card--sizes">
-      <div class="sizes">
-        <img src="assets/logo-icon.png" alt="Ikon 72 piksel" style="height:72px">
-        <img src="assets/logo-icon.png" alt="Ikon 48 piksel" style="height:48px">
-        <img src="assets/logo-icon.png" alt="Ikon 32 piksel" style="height:32px">
-        <img src="assets/logo-icon.png" alt="Ikon 20 piksel" style="height:20px">
+        <!-- Tombol Hamburger (Mobile) -->
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-      <span class="logo-card__cap">Uji ukuran kecil: 72, 48, 32, 20 px</span>
+
     </div>
-  </div>
+  </header>
 
-  <ul class="logo-parts">
-    <li>
-      <h3>Inisial J &amp; S</h3>
-      <p>Bentuk geometris menggabungkan J (Juliana) dan S (Sigit) menjadi perisai dan mahkota: perlindungan atas setiap paket dan komitmen pribadi pendirinya.</p>
-    </li>
-    <li>
-      <h3>Tanda centang</h3>
-      <p>Lengkung tegas di tengah logo menandakan kepastian, ketepatan waktu, dan tugas yang selesai dengan benar.</p>
-    </li>
-    <li>
-      <h3>Dua figur manusia</h3>
-      <p>Dua titik di atas yang tersambung garis melengkung mewakili hubungan hangat antara perusahaan, mitra, dan pelanggan.</p>
-    </li>
-    <li>
-      <h3>Emas dan hitam</h3>
-      <p>Emas menandakan layanan premium dan barang kiriman sebagai aset berharga. Hitam memberi kesan profesional, tangguh, dan elegan. Huruf tebal menegaskan kesiapan bergerak cepat.</p>
-    </li>
-  </ul>
-</section>
+  <!-- Latar Belakang Gelap saat Drawer Terbuka -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
 
-<section id="makna" class="section">
-  <div class="section__head">
-    <h2>Makna nama dan tagline</h2>
-    <p>Setiap kata dipilih karena alasan komunikasi, bukan sekadar terdengar bagus.</p>
-  </div>
-  <div class="cols">
-    <article>
-      <h3>Nama: JS Express</h3>
-      <p><strong>JS</strong> berasal dari Juliana Sigit, pendiri brand. Nama pribadi sebagai fondasi menghadirkan tanggung jawab, integritas, dan komitmen bahwa setiap paket diperlakukan dengan penuh kepedulian.</p>
-      <p><strong>Express</strong> menegaskan layanan yang cepat, sigap, efisien, dan tepat waktu.</p>
-    </article>
-    <article>
-      <h3>Tagline: “Kirim cepat, sampai selamat”</h3>
-      <p><strong>Kirim cepat</strong> menjawab kebutuhan utama pelanggan ekspedisi: pengiriman tanpa penundaan.</p>
-      <p><strong>Sampai selamat</strong> menjanjikan paket dijaga keutuhannya hingga diterima dengan baik.</p>
-      <p>Dua pilar bisnis logistik, kecepatan dan keamanan, dalam satu kalimat pendek yang berima dan mudah diingat.</p>
-    </article>
-  </div>
-</section>
+  <!-- Navigation Drawer (Mobile) -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-text">JS <strong>EXPRESS</strong></span>
+      <button type="button" class="close-drawer-btn" id="closeDrawerBtn" aria-label="Tutup menu navigasi">
+        &times;
+      </button>
+    </div>
 
-<section id="karakter" class="section section--panel">
-  <div class="section__head">
-    <h2>Karakter brand</h2>
-    <p>Jika JS Express seorang manusia, ia cepat, aman, dan tepercaya, dengan dua kepribadian yang saling menyeimbangkan.</p>
-  </div>
-  <div class="traits">
-    <span>Cepat</span><span>Aman</span><span>Tepercaya</span>
-  </div>
-  <div class="cols">
-    <article>
-      <h3>Pribadi yang bertanggung jawab</h3>
-      <p>Karena JS adalah inisial pendirinya, karakter brand ini punya rasa tanggung jawab dan ketulusan tinggi. Setiap paket diantar seperti barang miliknya sendiri, dengan kehangatan layanan keluarga.</p>
-    </article>
-    <article>
-      <h3>The Everyday Hero</h3>
-      <p>Sosok kurir yang sigap, tangguh, selalu bisa diandalkan, dan tidak berbelit-belit saat menyelesaikan pengiriman di lapangan.</p>
-    </article>
-    <article>
-      <h3>The Royal Diplomat</h3>
-      <p>Sentuhan emas pada logo mencerminkan kesantunan dan profesionalisme. JS Express tidak hanya mengantar cepat, tetapi juga memberi pengalaman layanan yang berkelas dan ramah.</p>
-    </article>
-  </div>
-</section>
+    <nav class="drawer-nav" aria-label="Navigasi Mobile">
+      <ul class="drawer-list">
+        <li class="drawer-item">
+          <button type="button" class="drawer-link accordion-toggle" aria-expanded="false">
+            <span>Layanan</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="accordion-panel">
+            <li><a href="#layanan-reguler" class="drawer-sublink">Pengiriman Reguler</a></li>
+            <li><a href="#layanan-kilat" class="drawer-sublink">Pengiriman Kilat (Same Day)</a></li>
+            <li><a href="#layanan-kargo" class="drawer-sublink">Kargo &amp; Logistik Usaha</a></li>
+          </ul>
+        </li>
+        <li class="drawer-item"><a href="#cek-tarif" class="drawer-link">Cek Tarif</a></li>
+        <li class="drawer-item"><a href="#lacak-paket" class="drawer-link">Lacak Paket</a></li>
+        <li class="drawer-item"><a href="#tentang-kami" class="drawer-link">Tentang Kami</a></li>
+      </ul>
+    </nav>
 
-<section id="keller" class="section">
-  <div class="section__head">
-    <h2>Self-check: 6 kriteria Keller</h2>
-    <p>Pemeriksaan awal elemen brand terhadap enam kriteria pemilihan elemen merek.</p>
-  </div>
-  <table class="keller">
-    <thead><tr><th scope="col">Kriteria</th><th scope="col">Pertanyaan panduan</th><th scope="col">Penilaian</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Memorable</th><td>Apakah nama, logo, dan tagline mudah diingat?</td><td>Sangat mudah: nama dua huruf, tagline pendek dan berima.</td></tr>
-      <tr><th scope="row">Meaningful</th><td>Apakah memiliki makna yang relevan?</td><td>Relevan dengan layanan ekspedisi: kecepatan, keamanan, kepercayaan.</td></tr>
-      <tr><th scope="row">Likable</th><td>Apakah menarik dan disukai target konsumen?</td><td>Emas dan hitam memberi kesan premium; figur manusia memberi kesan hangat.</td></tr>
-      <tr><th scope="row">Transferable</th><td>Apakah dapat dipakai untuk produk atau media lain?</td><td>Bisa, misalnya untuk layanan pergudangan, seragam, kendaraan, dan aplikasi.</td></tr>
-      <tr><th scope="row">Adaptable</th><td>Apakah mudah disesuaikan atau dikembangkan?</td><td>Fleksibel: tersedia versi logo utama dan ikon.</td></tr>
-      <tr><th scope="row">Protectable</th><td>Apakah berpotensi dilindungi dan tidak terlalu mirip merek lain?</td><td>Perlu pengecekan merek dagang lebih lanjut sebelum didaftarkan.</td></tr>
-    </tbody>
-  </table>
-</section>
+    <div class="drawer-footer">
+      <div class="drawer-meta">
+        <div class="drawer-lang">
+          <span>Bahasa:</span>
+          <a href="#" class="active">ID</a> | <a href="#">EN</a>
+        </div>
+        <p class="drawer-hours">Operasional: Senin – Sabtu, 08.00 – 20.00 WIB</p>
+      </div>
 
-<section id="kontak" class="contact">
-  <img src="assets/logo-full.png" alt="JS Express" width="1053" height="348">
-  <p class="contact__line">Hubungi kami di <a href="tel:+6287873876864">087873876864</a> / <a href="https://instagram.com/jsexpress.id" rel="noopener">@jsexpress.id</a></p>
-</section>
+      <a
+        href="https://wa.me/6287873876864?text=Halo%20JS%20Express,%20saya%20ingin%20konsultasi%20pengiriman."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-cta drawer-cta"
+      >
+        Hubungi WhatsApp Sekarang
+      </a>
+    </div>
+  </aside>
 
-</main>
+  <!-- Area Konten Contoh -->
+  <main class="demo-content">
+    <h1>Kirim Cepat, Usaha Melesat!</h1>
+    <p>Konten utama website Anda dimulai tepat di bawah header ini.</p>
+  </main>
 
-<footer class="footer">
-  <p>Tugas 1 Strategy Brand Communication · Program Studi Ilmu Komunikasi, Universitas Dian Nusantara (UNDIRA)</p>
-  <p>Disusun oleh Sigit Yudianto (NIM 211232070) · Dosen pengampu: Muhammad Rosyid</p>
+  <script src="script.js"></script>
+</body>
+</html>
 </footer>
 
 </body>
