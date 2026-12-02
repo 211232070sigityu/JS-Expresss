@@ -1,398 +1,1856 @@
-:root {
-  --bg-main: #0b0f19;
-  --bg-surface: #131a2a;
-  --bg-alt: #0f1524;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #eab308;
-  --accent-hover: #ca8a04;
-  --border: rgba(255, 255, 255, 0.08);
-  --radius: 12px;
-}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS EXPRESS (www.jseexpress.com) — Kirim Cepat, Sampai Selamat | Pengangkutan & Pergudangan</title>
+  <meta name="description" content="JS Express (www.jseexpress.com) Since 2026 - Solusi Pengiriman Kilat & Terpercaya untuk Sukseskan Bisnismu. Layanan JS Kilat, Reguler, Kargo & Pergudangan." />
+  <link rel="canonical" href="https://www.jseexpress.com" />
 
-html {
-  scroll-behavior: smooth;
-}
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
 
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  line-height: 1.6;
-}
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#15151A',
+            charcoalLight: '#1E1E26',
+            gold: {
+              light: '#F5C84C',
+              DEFAULT: '#D4AF37',
+              dark: '#AA821E',
+              pale: '#F8DF8B'
+            }
+          },
+          boxShadow: {
+            'gold-sm': '0 4px 20px -2px rgba(212, 175, 55, 0.18)',
+            'gold-md': '0 10px 35px -5px rgba(212, 175, 55, 0.28)',
+            'gold-lg': '0 20px 50px -10px rgba(212, 175, 55, 0.38)',
+          }
+        }
+      }
+    };
+  </script>
 
-.container {
-  width: 90%;
-  max-width: 1120px;
-  margin: 0 auto;
-}
+  <style>
+    /* Base Obsidian Styling */
+    body {
+      background-color: #0A0A0C;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
 
-/* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
+    /* Metallic Gold Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F8DF8B 0%, #D4AF37 45%, #F5C84C 75%, #B88D22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-.nav-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
-}
+    /* Metallic Gold Button & Surface Gradient */
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #F5C84C 0%, #D4AF37 50%, #B88A1E 100%);
+    }
+    .bg-gold-gradient:hover {
+      background: linear-gradient(135deg, #FFE07D 0%, #E5C148 50%, #C79928 100%);
+    }
 
-.logo {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text-main);
-  text-decoration: none;
-  letter-spacing: 0.5px;
-}
+    /* Subtle Gold Glass Card */
+    .glass-obsidian {
+      background: rgba(21, 21, 26, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
 
-.logo span {
-  color: var(--accent);
-}
+    /* Diagonal Speed Beams Inspired by JS Express Poster */
+    .hero-diagonal-beam {
+      background: linear-gradient(115deg, transparent 35%, rgba(212, 175, 55, 0.08) 48%, rgba(245, 200, 76, 0.18) 50%, rgba(212, 175, 55, 0.05) 52%, transparent 65%);
+    }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
+    /* Speed Lines Pattern */
+    .speed-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(212, 175, 55, 0.22) 0px,
+        rgba(212, 175, 55, 0.22) 3px,
+        transparent 3px,
+        transparent 11px
+      );
+    }
 
-.nav-links a:not(.btn) {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.2s;
-}
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C35;
+      border-radius: 9999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
 
-.nav-links a:not(.btn):hover {
-  color: var(--text-main);
-}
+    /* Pulse Animation for Interactive Logo Parts */
+    @keyframes logoPartGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(245, 200, 76, 0.65)); }
+      50% { filter: drop-shadow(0 0 16px rgba(245, 200, 76, 1)); }
+    }
+    .logo-highlight-active {
+      animation: logoPartGlow 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
 
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s ease;
-}
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER (Replacement for alert())
+       ========================================================= -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-.btn-primary {
-  background-color: var(--accent);
-  color: #0b0f19;
-}
+  <!-- =========================================================
+       1. STICKY HEADER NAVIGATION & TOP UTILITY BAR
+       ========================================================= -->
+  <header id="main-header" class="sticky top-0 z-40 w-full transition-all duration-300 bg-obsidian/95 backdrop-blur-md border-b border-gold/20">
+    <!-- Top Utility Bar: Alamat Website Resmi & Kontak Cepat -->
+    <div class="bg-charcoal/95 border-b border-gold/15 text-[11px] sm:text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <a href="https://www.jseexpress.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gold-light hover:text-white font-semibold tracking-wide transition-colors">
+          <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>www.jseexpress.com</span>
+          <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px] text-gold-pale uppercase tracking-wider">Official Portal</span>
+        </a>
 
-.btn-primary:hover {
-  background-color: var(--accent-hover);
-  transform: translateY(-1px);
-}
+        <div class="flex items-center gap-4 text-gray-300">
+          <a href="https://wa.me/6287873876864" target="_blank" rel="noopener noreferrer" class="hover:text-gold-light transition-colors font-medium">
+            WA: <strong class="text-white">087873876864</strong>
+          </a>
+          <span class="text-gold/30">|</span>
+          <a href="https://instagram.com/jsexpress.id" target="_blank" rel="noopener noreferrer" class="hover:text-gold-light transition-colors font-medium">
+            @jsexpress.id
+          </a>
+        </div>
+      </div>
+    </div>
 
-.btn-outline {
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  background: transparent;
-}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo SVG + Typography -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none" aria-label="JS Express Beranda">
+          <!-- Custom SVG Emblem JS Express (Perisai, Mahkota J-S, Check Mark, Dua Figur Manusia) -->
+          <svg class="w-11 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="navGoldGrad" x1="10" y1="5" x2="110" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8DF8B" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#B0841C" />
+              </linearGradient>
+            </defs>
+            <!-- Dua Figur Manusia (Kepala Kiri & Kanan) -->
+            <circle cx="28" cy="24" r="9.5" fill="url(#navGoldGrad)" />
+            <circle cx="92" cy="24" r="9.5" fill="url(#navGoldGrad)" />
+            <!-- Struktur Perisai Luar (Inisial J & S) -->
+            <path d="M12 36L31 44V88L60 105L89 88V44L108 36V99L60 127L12 99V36Z" fill="url(#navGoldGrad)" />
+            <!-- Mahkota Tengah & Tanda Centang Ketepatan -->
+            <path d="M60 6C42 22 33 44 33 70V84L60 99L87 84V70C87 62 86 55 84 48L59 73L42 56L51 47L59 55L78 36C73 24 67 14 60 6ZM60 24C64 30 67 36 69 42L59 52L46 39C49 33 54 28 60 24ZM45 66L59 80L75 64V76L60 85L45 76V66Z" fill="url(#navGoldGrad)" />
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-gold-gradient leading-none">
+              JS EXPRESS
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] text-gold/90 mt-1">
+              SINCE 2026
+            </span>
+          </div>
+        </a>
 
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+          <a href="#beranda" class="hover:text-gold-light transition-colors py-2">Beranda</a>
+          <a href="#cek-resi" class="hover:text-gold-light transition-colors py-2">Cek Ongkir & Resi</a>
+          <a href="#layanan" class="hover:text-gold-light transition-colors py-2">Layanan</a>
+          <a href="#filosofi" class="hover:text-gold-light transition-colors py-2">Filosofi Brand</a>
+          <a href="#pesan" class="hover:text-gold-light transition-colors py-2">Pesan Pengiriman</a>
+        </nav>
 
-.btn-full {
-  width: 100%;
-}
+        <!-- Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#pesan" class="hidden sm:inline-flex items-center gap-2 bg-gold-gradient text-obsidian font-display font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-gold-sm hover:shadow-gold-md transition-all transform hover:-translate-y-0.5">
+            <span>Kirim Sekarang!</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
 
-.nav-cta {
-  padding: 0.55rem 1.2rem;
-}
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-gold/30 text-gold hover:bg-charcoalLight focus:outline-none" aria-label="Buka Menu Navigasi">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-/* Mobile Menu Button */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-gold/25 px-4 pt-3 pb-6 space-y-2">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-obsidian hover:text-gold">Beranda</a>
+      <a href="#cek-resi" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-obsidian hover:text-gold">Cek Ongkir & Resi</a>
+      <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-obsidian hover:text-gold">Layanan</a>
+      <a href="#filosofi" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-obsidian hover:text-gold">Filosofi Brand</a>
+      <a href="#pesan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-obsidian hover:text-gold">Pesan Pengiriman</a>
+      <div class="pt-2">
+        <a href="#pesan" class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-gold-gradient text-obsidian font-display font-extrabold text-base py-3.5 rounded-xl shadow-gold-sm">
+          <span>Kirim Sekarang!</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
 
-.menu-toggle span {
-  width: 24px;
-  height: 2px;
-  background-color: var(--text-main);
-  transition: 0.3s;
-}
+  <!-- =========================================================
+       2. HERO SECTION (Inspired by JS Express Poster & Brand Sheet)
+       ========================================================= -->
+  <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-gold/15">
+    <!-- Background Architectural Diagonal Beams & Radial Gold Glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-gold/10 blur-[130px]"></div>
+      <div class="absolute inset-0 hero-diagonal-beam"></div>
+      <!-- Diagonal Geometric Frame Lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-25" preserveAspectRatio="none" viewBox="0 0 1440 800" fill="none">
+        <line x1="0" y1="620" x2="480" y2="0" stroke="url(#heroLineGrad)" stroke-width="2" />
+        <line x1="1440" y1="620" x2="960" y2="0" stroke="url(#heroLineGrad)" stroke-width="2" />
+        <line x1="0" y1="740" x2="1440" y2="380" stroke="url(#heroLineGrad)" stroke-width="1.5" stroke-dasharray="10 10" />
+        <defs>
+          <linearGradient id="heroLineGrad" x1="0" y1="0" x2="1440" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.1" />
+            <stop offset="50%" stop-color="#F5C84C" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <!-- Minimalist City Skyline Silhouette at Bottom -->
+      <svg class="absolute bottom-0 left-0 w-full h-32 sm:h-44 opacity-15" preserveAspectRatio="none" viewBox="0 0 1440 180" fill="none">
+        <path d="M0 180V120H50V90H95V135H140V60H195V110H240V45H300V125H350V80H410V140H480V55H540V115H610V70H675V130H740V40H810V105H875V65H940V125H1010V50H1075V115H1140V75H1210V135H1275V60H1345V110H1395V85H1440V180H0Z" fill="#D4AF37" />
+      </svg>
+    </div>
 
-/* Hero Section */
-.hero {
-  padding: 6rem 0 5rem;
-  text-align: center;
-}
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Top Brand Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-charcoal border border-gold/35 shadow-gold-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+            <span class="text-xs sm:text-xs font-semibold tracking-wider uppercase text-gold-pale">
+              PENGANGKUTAN & PERGUDANGAN TERPERCAYA • SINCE 2026
+            </span>
+          </div>
 
-.hero-content {
-  max-width: 760px;
-}
+          <!-- Main Campaign Headline (From Poster) -->
+          <h1 class="font-display font-extrabold italic text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] uppercase mb-4">
+            <span class="text-gold-gradient block">KIRIM CEPAT,</span>
+            <span class="text-gold-gradient">USAHA </span><span class="text-white">MELESAT!</span>
+          </h1>
 
-.badge {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  background: rgba(234, 179, 8, 0.12);
-  color: var(--accent);
-  border: 1px solid rgba(234, 179, 8, 0.3);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-}
+          <!-- Core Brand Tagline Pill (From Brand Identity Sheet) -->
+          <div class="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 rounded-xl px-4 py-2 mb-5">
+            <svg class="w-5 h-5 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span class="font-display font-bold text-sm sm:text-base text-gold-light">
+              Tagline Resmi: “Kirim Cepat, Sampai Selamat”
+            </span>
+          </div>
 
-.hero h1 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.2;
-  margin-bottom: 1.25rem;
-}
+          <!-- Subheadline -->
+          <p class="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Solusi Pengiriman <span class="text-gold-light font-semibold">Kilat & Terpercaya</span> untuk <span class="text-gold-light font-semibold">Sukseskan Bisnismu</span>. Dikawal dengan integritas dan standar keamanan emas di setiap kilometer.
+          </p>
 
-.hero p {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#pesan" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold-gradient text-obsidian font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-gold-md hover:shadow-gold-lg transition-all transform hover:-translate-y-0.5">
+              <span>KIRIM SEKARANG!</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
 
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
+            <button type="button" onclick="scrollToTracker()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-charcoal/90 hover:bg-charcoalLight text-white font-display font-bold text-base sm:text-lg px-8 py-4 rounded-2xl border border-gold/40 hover:border-gold transition-all">
+              <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span>Lacak Paket</span>
+            </button>
+          </div>
+        </div>
 
-/* Sections & Grid */
-.section {
-  padding: 5rem 0;
-}
+        <!-- Right Visual Showcase Card (Poster Aesthetic + Interactive Telemetry) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl glass-obsidian p-6 sm:p-8 shadow-gold-md overflow-hidden">
+            <!-- Decorative Speed Lines Strip -->
+            <div class="absolute top-0 right-0 w-44 h-full speed-lines opacity-35 pointer-events-none"></div>
 
-.section-alt {
-  background-color: var(--bg-alt);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
+            <!-- Top Card Bar -->
+            <div class="relative flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light">
+                  <!-- Custom Courier Scooter / Shield SVG -->
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 uppercase tracking-wider">Armada Prioritas</p>
+                  <p class="font-display font-bold text-sm text-white">JS Express Gold Fleet</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Aktif 24/7
+              </span>
+            </div>
 
-.section-header {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 3.5rem;
-}
+            <!-- Visual Brand Emblem & Metrics -->
+            <div class="relative bg-obsidian/90 rounded-2xl p-5 border border-gold/25 mb-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <span class="text-xs text-gold-pale font-medium">Standar Operasional</span>
+                  <h3 class="font-display font-extrabold text-lg text-white">The Everyday Hero & Royal Diplomat</h3>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-gold-gradient flex items-center justify-center text-obsidian font-display font-extrabold text-lg shadow-gold-sm">
+                  JS
+                </div>
+              </div>
 
-.section-header h2 {
-  font-size: 2rem;
-  margin-bottom: 0.75rem;
-}
+              <!-- Mini Live Shipment Preview -->
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center justify-between bg-charcoal px-3.5 py-2.5 rounded-xl border border-white/5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold-light"></span>
+                    <span class="text-gray-300">Resi Aktif: <strong class="text-white">JSE-2026-8891</strong></span>
+                  </div>
+                  <span class="text-gold-light font-semibold">On Delivery</span>
+                </div>
+                <div class="flex items-center justify-between bg-charcoal px-3.5 py-2.5 rounded-xl border border-white/5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-gray-300">Proteksi Paket Emas</span>
+                  </div>
+                  <span class="text-emerald-300 font-semibold">100% Terjamin</span>
+                </div>
+              </div>
+            </div>
 
-.section-header p {
-  color: var(--text-muted);
-}
+            <!-- Quick Instant Track Input inside Hero Card -->
+            <form onsubmit="handleHeroQuickTrack(event)" class="relative">
+              <label for="hero-resi-input" class="block text-xs font-semibold text-gray-300 mb-2">
+                Lacak Cepat Nomor Resi Anda:
+              </label>
+              <div class="flex gap-2">
+                <input
+                  id="hero-resi-input"
+                  type="text"
+                  placeholder="Contoh: JSE-2026-8891"
+                  class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none"
+                />
+                <button type="submit" class="shrink-0 bg-gold-gradient text-obsidian font-display font-bold text-sm px-5 py-3 rounded-xl hover:shadow-gold-sm transition-all">
+                  Cek
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
 
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-}
+      <!-- 3 Highlight Advantage Cards (Bottom of Hero) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12 lg:mt-16">
+        <!-- Card 1 -->
+        <div class="glass-obsidian rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white">Pengiriman Kilat</h2>
+            <p class="text-sm text-gray-400 mt-1">Armada sigap tanpa penundaan untuk pengiriman Same-Day & Next-Day.</p>
+          </div>
+        </div>
 
-.card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
+        <!-- Card 2 -->
+        <div class="glass-obsidian rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white">Jaminan Paket Aman</h2>
+            <p class="text-sm text-gray-400 mt-1">Dirawat layaknya barang keluarga sendiri hingga sampai selamat di tujuan.</p>
+          </div>
+        </div>
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(234, 179, 8, 0.4);
-}
+        <!-- Card 3 -->
+        <div class="glass-obsidian rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white">Dukungan Bisnis & UMKM</h2>
+            <p class="text-sm text-gray-400 mt-1">Solusi logistik ramah untuk semua kalangan (usia 17–60 tahun) & pelaku usaha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-.card-icon {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
+  <!-- =========================================================
+       3. FITUR INTERAKTIF UTAMA: LACAK RESI & CEK ONGKIR
+       ========================================================= -->
+  <section id="cek-resi" class="py-16 sm:py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-[0.22em] uppercase text-gold-light">SISTEM LOGISTIK PINTAR</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+          Lacak Resi & <span class="text-gold-gradient">Cek Ongkir Instan</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-3">
+          Pantau perjalanan paket secara real-time atau hitung estimasi biaya pengiriman kilat ke seluruh kota di Indonesia.
+        </p>
+      </div>
 
-.card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
-}
+      <!-- Main Interactive Utility Container -->
+      <div class="glass-obsidian rounded-3xl overflow-hidden shadow-gold-md">
+        <!-- Tab Switcher Header -->
+        <div class="grid grid-cols-2 border-b border-gold/20 bg-obsidian/70">
+          <button
+            id="tab-btn-resi"
+            type="button"
+            onclick="switchUtilityTab('resi')"
+            class="flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-gold text-gold-light bg-charcoal/80"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Lacak Resi Paket</span>
+          </button>
 
-.card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
+          <button
+            id="tab-btn-ongkir"
+            type="button"
+            onclick="switchUtilityTab('ongkir')"
+            class="flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-transparent text-gray-400 hover:text-white"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>Cek Ongkir & Estimasi</span>
+          </button>
+        </div>
 
-/* Stats */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  text-align: center;
-}
+        <!-- TAB 1 CONTENT: LACAK RESI -->
+        <div id="tab-panel-resi" class="p-6 sm:p-8 lg:p-10">
+          <form onsubmit="handleTrackSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <input
+                id="tracking-input"
+                type="text"
+                value="JSE-2026-8891"
+                placeholder="Masukkan nomor resi (misal: JSE-2026-8891)"
+                class="w-full bg-obsidian border border-gold/35 focus:border-gold rounded-2xl px-5 py-4 text-base text-white placeholder-gray-500 focus:outline-none font-medium"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="bg-gold-gradient text-obsidian font-display font-extrabold text-base px-8 py-4 rounded-2xl shadow-gold-sm hover:shadow-gold-md transition-all shrink-0"
+            >
+              Lacak Paket
+            </button>
+          </form>
 
-.stat-item h3 {
-  font-size: 2.25rem;
-  color: var(--accent);
-  margin-bottom: 0.25rem;
-}
+          <!-- Sample Tracking Chips -->
+          <div class="flex flex-wrap items-center gap-2 mt-4 text-xs">
+            <span class="text-gray-400">Contoh Resi Siap Klik:</span>
+            <button type="button" onclick="loadSampleTracking('JSE-2026-8891')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-gold/30 text-gold-light hover:bg-gold hover:text-obsidian font-semibold transition-colors">
+              JSE-2026-8891 (Dalam Pengantaran)
+            </button>
+            <button type="button" onclick="loadSampleTracking('JSE-2026-4412')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-gold/30 text-gold-light hover:bg-gold hover:text-obsidian font-semibold transition-colors">
+              JSE-2026-4412 (Sampai Selamat)
+            </button>
+            <button type="button" onclick="loadSampleTracking('JSE-2026-7730')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-gold/30 text-gold-light hover:bg-gold hover:text-obsidian font-semibold transition-colors">
+              JSE-2026-7730 (Kargo Gudang)
+            </button>
+          </div>
 
-.stat-item p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
+          <!-- Tracking Result Display -->
+          <div id="tracking-result-container" class="mt-8 pt-8 border-t border-gold/20">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
 
-/* Contact */
-.contact-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 3rem;
-  align-items: start;
-}
+        <!-- TAB 2 CONTENT: CEK ONGKIR & ESTIMASI -->
+        <div id="tab-panel-ongkir" class="hidden p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Form Inputs -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="ongkir-origin" class="block text-xs font-semibold uppercase tracking-wider text-gold-pale mb-2">Kota Asal</label>
+                  <select id="ongkir-origin" onchange="calculateOngkir()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none">
+                    <option value="Jakarta" selected>DKI Jakarta</option>
+                    <option value="Bogor">Bogor</option>
+                    <option value="Depok">Depok</option>
+                    <option value="Tangerang">Tangerang</option>
+                    <option value="Bekasi">Bekasi</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Yogyakarta">Yogyakarta</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Denpasar">Denpasar (Bali)</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Makassar">Makassar</option>
+                  </select>
+                </div>
 
-.contact-info h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
+                <div>
+                  <label for="ongkir-dest" class="block text-xs font-semibold uppercase tracking-wider text-gold-pale mb-2">Kota Tujuan</label>
+                  <select id="ongkir-dest" onchange="calculateOngkir()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none">
+                    <option value="Jakarta">DKI Jakarta</option>
+                    <option value="Bogor">Bogor</option>
+                    <option value="Depok">Depok</option>
+                    <option value="Tangerang">Tangerang</option>
+                    <option value="Bekasi">Bekasi</option>
+                    <option value="Bandung" selected>Bandung</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Yogyakarta">Yogyakarta</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Denpasar">Denpasar (Bali)</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Makassar">Makassar</option>
+                  </select>
+                </div>
+              </div>
 
-.contact-info p {
-  color: var(--text-muted);
-  margin-bottom: 1.75rem;
-}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="ongkir-weight" class="block text-xs font-semibold uppercase tracking-wider text-gold-pale mb-2">Berat Paket (Kg)</label>
+                  <div class="flex items-center bg-obsidian border border-gold/30 rounded-xl overflow-hidden">
+                    <button type="button" onclick="adjustOngkirWeight(-1)" class="px-4 py-3 text-gold-light hover:bg-charcoal font-bold text-lg">-</button>
+                    <input id="ongkir-weight" type="number" min="1" max="500" value="2" oninput="calculateOngkir()" class="w-full bg-transparent text-center text-white font-bold text-base focus:outline-none" />
+                    <button type="button" onclick="adjustOngkirWeight(1)" class="px-4 py-3 text-gold-light hover:bg-charcoal font-bold text-lg">+</button>
+                  </div>
+                </div>
 
-.contact-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  color: var(--text-muted);
-}
+                <div>
+                  <label for="ongkir-service" class="block text-xs font-semibold uppercase tracking-wider text-gold-pale mb-2">Jenis Layanan</label>
+                  <select id="ongkir-service" onchange="calculateOngkir()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none">
+                    <option value="JS Kilat Same-Day">JS Kilat (Same-Day / Next-Day)</option>
+                    <option value="JS Reguler Terpercaya" selected>JS Reguler Terpercaya</option>
+                    <option value="JS Kargo & Pergudangan">JS Kargo & Pergudangan</option>
+                    <option value="JS Mitra Bisnis & UMKM">JS Mitra Bisnis & UMKM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
 
-.contact-list strong {
-  color: var(--text-main);
-}
+            <!-- Live Calculation Result Card -->
+            <div class="lg:col-span-5 bg-obsidian rounded-2xl p-6 border border-gold/40 shadow-gold-sm">
+              <div class="flex items-center justify-between border-b border-gold/20 pb-3 mb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Estimasi Tarif Resmi</span>
+                <span id="ongkir-badge-route" class="text-xs font-bold text-gold-light bg-gold/15 px-2.5 py-1 rounded-lg">Jakarta → Bandung</span>
+              </div>
 
-.contact-form {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-}
+              <div class="mb-4">
+                <p class="text-xs text-gray-400">Total Biaya Pengiriman</p>
+                <div id="ongkir-price-display" class="font-display font-extrabold text-3xl sm:text-4xl text-gold-gradient mt-1">
+                  Rp 26.000
+                </div>
+              </div>
 
-.form-group {
-  margin-bottom: 1.25rem;
-}
+              <div class="space-y-2.5 text-xs text-gray-300 mb-6">
+                <div class="flex justify-between">
+                  <span class="text-gray-400">Layanan Terpilih:</span>
+                  <span id="ongkir-service-label" class="font-semibold text-white">JS Reguler Terpercaya</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">Estimasi Tiba:</span>
+                  <span id="ongkir-eta-label" class="font-semibold text-gold-light">1 – 2 Hari Kerja</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">Jaminan Keamanan:</span>
+                  <span class="font-semibold text-emerald-300">Gratis Proteksi s/d Rp 5 Juta</span>
+                </div>
+              </div>
 
-.form-group label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
+              <button
+                type="button"
+                onclick="transferOngkirToBooking()"
+                class="w-full flex items-center justify-center gap-2 bg-gold-gradient text-obsidian font-display font-extrabold text-sm py-3.5 rounded-xl shadow-gold-sm hover:shadow-gold-md transition-all"
+              >
+                <span>Lanjut Pesan dengan Tarif Ini</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-main);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.95rem;
-}
+  <!-- =========================================================
+       4. BAGIAN LAYANAN UNGGULAN (PENGANGKUTAN & PERGUDANGAN)
+       ========================================================= -->
+  <section id="layanan" class="py-16 sm:py-24 bg-charcoal/40 border-y border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Title -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold tracking-[0.22em] uppercase text-gold-light">PENGANGKUTAN & PERGUDANGAN</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+          Layanan Unggulan <span class="text-gold-gradient">JS Express</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-3">
+          Dirancang untuk menjawab kebutuhan pengiriman personal maupun akselerasi rantai pasok bisnis modern dengan standar keamanan emas.
+        </p>
+      </div>
 
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
+      <!-- 4 Premium Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Service 1: JS Kilat -->
+        <div class="group glass-obsidian rounded-3xl p-6 flex flex-col justify-between border border-gold/20 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 hover:shadow-gold-md">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold/15 text-gold-light border border-gold/30">
+                Prioritas
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white mb-2.5 group-hover:text-gold-light transition-colors">
+              JS Kilat (Same Day & Next Day)
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+              Pengiriman super cepat untuk kebutuhan mendesak dan akselerasi bisnis dengan armada kurir khusus tanpa transit berbelit.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gold-pale">Estimasi: 4–24 Jam</span>
+            <button type="button" onclick="selectServiceForBooking('JS Kilat Same-Day')" class="text-xs font-bold text-gold-light hover:underline flex items-center gap-1">
+              <span>Pilih</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
 
-.form-status {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: var(--accent);
-  text-align: center;
-}
+        <!-- Service 2: JS Reguler Terpercaya -->
+        <div class="group glass-obsidian rounded-3xl p-6 flex flex-col justify-between border border-gold/20 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 hover:shadow-gold-md">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-gray-300 border border-white/10">
+                Terfavorit
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white mb-2.5 group-hover:text-gold-light transition-colors">
+              JS Reguler Terpercaya
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+              Pengiriman ekonomis dengan standar keamanan tinggi agar paket sampai selamat ke tujuan di seluruh wilayah Nusantara.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gold-pale">Estimasi: 1–3 Hari</span>
+            <button type="button" onclick="selectServiceForBooking('JS Reguler Terpercaya')" class="text-xs font-bold text-gold-light hover:underline flex items-center gap-1">
+              <span>Pilih</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
 
-/* Footer */
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 2rem 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
+        <!-- Service 3: JS Kargo & Pergudangan -->
+        <div class="group glass-obsidian rounded-3xl p-6 flex flex-col justify-between border border-gold/20 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 hover:shadow-gold-md">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-gray-300 border border-white/10">
+                Skala Besar
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white mb-2.5 group-hover:text-gold-light transition-colors">
+              JS Kargo & Pergudangan
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+              Layanan pengangkutan skala besar dan manajemen pergudangan terintegrasi dengan sistem inventaris modern dan aman.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gold-pale">Kapasitas: &gt; 10 Kg – Tonase</span>
+            <button type="button" onclick="selectServiceForBooking('JS Kargo & Pergudangan')" class="text-xs font-bold text-gold-light hover:underline flex items-center gap-1">
+              <span>Pilih</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
+        <!-- Service 4: JS Mitra Bisnis & UMKM -->
+        <div class="group glass-obsidian rounded-3xl p-6 flex flex-col justify-between border border-gold/20 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 hover:shadow-gold-md">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold/15 text-gold-light border border-gold/30">
+                Free Pick-Up
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white mb-2.5 group-hover:text-gold-light transition-colors">
+              JS Mitra Bisnis & UMKM
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+              Solusi pengiriman khusus pelaku usaha dengan penjemputan paket gratis ke lokasi toko dan pelacakan real-time.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-semibold text-gold-pale">Jemput Gratis Tanpa Min.</span>
+            <button type="button" onclick="selectServiceForBooking('JS Mitra Bisnis & UMKM')" class="text-xs font-bold text-gold-light hover:underline flex items-center gap-1">
+              <span>Pilih</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
 
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
-}
+      </div>
+    </div>
+  </section>
 
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
+  <!-- =========================================================
+       5. TENTANG KAMI, KARAKTER & FILOSOFI BRAND JS EXPRESS
+       ========================================================= -->
+  <section id="filosofi" class="py-16 sm:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Brand Story & Juliana Sigit Heritage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold tracking-[0.22em] uppercase text-gold-light">IDENTITAS & FILOSOFI BRAND • SINCE 2026</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 leading-tight">
+            Dibangun di Atas Integritas <span class="text-gold-gradient">Juliana Sigit (JS)</span>
+          </h2>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-5">
+            Nama <strong class="text-gold-light">JS Express</strong> lahir dari inisial pendiri <strong class="text-white">Juliana Sigit</strong>. Penggunaan nama pribadi sebagai fondasi merek menghadirkan rasa tanggung jawab moral yang tinggi, integritas personal, dan komitmen tulus bahwa <em class="text-gold-pale">setiap paket kiriman diperlakukan dengan penuh kepedulian layaknya barang milik keluarga sendiri</em>.
+          </p>
+          <p class="text-gray-400 text-sm sm:text-base leading-relaxed mt-4">
+            Dipadukan dengan kata <strong class="text-white">Express</strong>, kami menegaskan ketangkasan operasional yang sigap, efisien, dan tepat waktu—menjadikan janji <strong class="text-gold-light">“Kirim Cepat, Sampai Selamat”</strong> nyata bagi seluruh pelanggan berusia 17 hingga 60 tahun.
+          </p>
 
-.footer-links a:hover {
-  color: var(--text-main);
-}
+          <!-- 3 Pilar Karakter Brand Pills -->
+          <div class="grid grid-cols-3 gap-3 mt-7">
+            <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 text-center">
+              <span class="block font-display font-extrabold text-lg text-gold-gradient">CEPAT</span>
+              <span class="text-xs text-gray-400 mt-1 block">Tanpa Penundaan</span>
+            </div>
+            <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 text-center">
+              <span class="block font-display font-extrabold text-lg text-gold-gradient">AMAN</span>
+              <span class="text-xs text-gray-400 mt-1 block">Terjaga Utuh</span>
+            </div>
+            <div class="bg-charcoal border border-gold/30 rounded-2xl p-4 text-center">
+              <span class="block font-display font-extrabold text-lg text-gold-gradient">TERPERCAYA</span>
+              <span class="text-xs text-gray-400 mt-1 block">Integritas Penuh</span>
+            </div>
+          </div>
+        </div>
 
-/* Responsive */
-@media (max-width: 768px) {
-  .menu-toggle {
-    display: flex;
-  }
+        <!-- Dual Archetype Cards: The Everyday Hero & The Royal Diplomat -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Archetype 1 -->
+          <div class="glass-obsidian rounded-3xl p-6 sm:p-7 border-l-4 border-l-gold">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold-gradient text-obsidian flex items-center justify-center shrink-0 font-display font-extrabold">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-light">Karakter Operasional Lapangan</span>
+                <h3 class="font-display font-extrabold text-xl text-white mt-0.5">The Everyday Hero</h3>
+                <p class="text-sm text-gray-300 leading-relaxed mt-2">
+                  Menggambarkan sosok kurir dan tim logistik JS Express yang sigap, tangguh, selalu bisa diandalkan, serta tidak berbelit-belit dalam menuntaskan misi pengiriman paket tepat waktu di segala kondisi.
+                </p>
+              </div>
+            </div>
+          </div>
 
-  .nav-links {
-    position: absolute;
-    top: 72px;
-    left: 0;
-    width: 100%;
-    background: var(--bg-surface);
-    flex-direction: column;
-    padding: 1.5rem;
-    gap: 1.25rem;
-    border-bottom: 1px solid var(--border);
-    display: none;
-  }
+          <!-- Archetype 2 -->
+          <div class="glass-obsidian rounded-3xl p-6 sm:p-7 border-l-4 border-l-gold-light">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal border border-gold/50 text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-light">Karakter Pelayanan & Kualitas Emas</span>
+                <h3 class="font-display font-extrabold text-xl text-white mt-0.5">The Royal Diplomat</h3>
+                <p class="text-sm text-gray-300 leading-relaxed mt-2">
+                  Selaras dengan identitas visual emas yang elegan, karakter ini mencerminkan kesantunan, profesionalisme tinggi, dan penghormatan terhadap setiap aset pelanggan agar menghadirkan pengalaman layanan berkelas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  .nav-links.active {
-    display: flex;
-  }
+      <!-- INTERACTIVE LOGO ANATOMY ("Bedah Makna Logo JS Express") -->
+      <div class="glass-obsidian rounded-3xl p-6 sm:p-10 lg:p-12 border border-gold/30">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-[0.22em] uppercase text-gold-light">ANATOMI IDENTITAS VISUAL</span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+            Bedah Makna <span class="text-gold-gradient">Logo JS Express</span>
+          </h3>
+          <p class="text-sm text-gray-400 mt-2">
+            Klik setiap elemen di bawah untuk melihat sorotan visual dan filosofi komunikasi di balik logo resmi JS Express.
+          </p>
+        </div>
 
-  .grid-3,
-  .contact-wrapper {
-    grid-template-columns: 1fr;
-  }
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive SVG Logo Canvas -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-obsidian rounded-3xl p-8 border border-gold/25 relative">
+            <svg id="anatomy-logo-svg" class="w-48 h-52 sm:w-56 sm:h-60 transition-all duration-300" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="anatomyGold" x1="10" y1="5" x2="110" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F8DF8B" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#B0841C" />
+                </linearGradient>
+              </defs>
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+              <!-- Part 3: Dua Figur Manusia (Heads + Embracing Arms) -->
+              <g id="logo-part-humans" class="transition-opacity duration-300">
+                <circle cx="28" cy="24" r="9.5" fill="url(#anatomyGold)" />
+                <circle cx="92" cy="24" r="9.5" fill="url(#anatomyGold)" />
+              </g>
+
+              <!-- Part 1: Struktur Perisai & Mahkota (Inisial J & S) -->
+              <g id="logo-part-shield" class="transition-opacity duration-300">
+                <path d="M12 36L31 44V88L60 105L89 88V44L108 36V99L60 127L12 99V36Z" fill="url(#anatomyGold)" />
+                <path d="M60 6C42 22 33 44 33 70V84L60 99L87 84V70C87 62 86 55 84 48L75 57V76L60 85L45 76V66L42 56L51 47L46 39C49 33 54 28 60 24C64 30 67 36 69 42L78 36C73 24 67 14 60 6Z" fill="url(#anatomyGold)" />
+              </g>
+
+              <!-- Part 2: Tanda Centang (Check Mark Ketepatan) -->
+              <g id="logo-part-check" class="transition-opacity duration-300">
+                <path d="M42 56L51 47L59 55L78 36L84 48L59 73L42 56Z" fill="#F8DF8B" />
+              </g>
+            </svg>
+
+            <div class="text-center mt-4">
+              <div class="font-display font-extrabold text-2xl tracking-wider text-gold-gradient">JS EXPRESS</div>
+              <div class="text-xs font-semibold tracking-[0.32em] text-gold/80 mt-0.5">SINCE 2026</div>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Philosophy Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Item 1 -->
+            <button
+              type="button"
+              onclick="highlightLogoPart('shield', this)"
+              class="logo-anatomy-btn text-left p-5 rounded-2xl bg-charcoal border-2 border-gold shadow-gold-sm transition-all"
+            >
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-gold-gradient text-obsidian font-display font-extrabold text-xs flex items-center justify-center">01</span>
+                <h4 class="font-display font-bold text-base text-gold-light">Perisai & Mahkota (J & S)</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Gabungan geometris inisial <strong>Juliana & Sigit</strong> membentuk perisai dan mahkota yang melambangkan integritas personal serta perlindungan penuh atas keamanan paket.
+              </p>
+            </button>
+
+            <!-- Item 2 -->
+            <button
+              type="button"
+              onclick="highlightLogoPart('check', this)"
+              class="logo-anatomy-btn text-left p-5 rounded-2xl bg-charcoal/70 border border-gold/25 hover:border-gold/60 transition-all"
+            >
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold-light font-display font-extrabold text-xs flex items-center justify-center">02</span>
+                <h4 class="font-display font-bold text-base text-white">Tanda Centang (Check Mark)</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Lengkungan tegas di tengah emblem menggambarkan kepastian, ketepatan waktu pengiriman, dan jaminan tugas selesai sempurna (<em>done right</em>).
+              </p>
+            </button>
+
+            <!-- Item 3 -->
+            <button
+              type="button"
+              onclick="highlightLogoPart('humans', this)"
+              class="logo-anatomy-btn text-left p-5 rounded-2xl bg-charcoal/70 border border-gold/25 hover:border-gold/60 transition-all"
+            >
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold-light font-display font-extrabold text-xs flex items-center justify-center">03</span>
+                <h4 class="font-display font-bold text-base text-white">Dua Figur Manusia</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Dua titik emas di bagian atas yang menyatu dengan lengkungan melambangkan sinergi, kepercayaan, dan hubungan hangat antara perusahaan, mitra, dan pelanggan.
+              </p>
+            </button>
+
+            <!-- Item 4 -->
+            <button
+              type="button"
+              onclick="highlightLogoPart('all', this)"
+              class="logo-anatomy-btn text-left p-5 rounded-2xl bg-charcoal/70 border border-gold/25 hover:border-gold/60 transition-all"
+            >
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold-light font-display font-extrabold text-xs flex items-center justify-center">04</span>
+                <h4 class="font-display font-bold text-base text-white">Warna Emas & Hitam</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <strong>Emas</strong> mencerminkan kualitas layanan premium dan penghargaan atas barang berharga; <strong>Hitam</strong> menghadirkan kesan tangguh, elegan, dan profesional.
+              </p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FORM PEMESANAN "KIRIM SEKARANG!" (BOOKING INTERAKTIF)
+       ========================================================= -->
+  <section id="pesan" class="py-16 sm:py-24 bg-charcoal/50 border-t border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-[0.22em] uppercase text-gold-light">BOOKING PENJEMPUTAN INSTAN</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+          Kirim Paketmu <span class="text-gold-gradient">Sekarang!</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-3">
+          Lengkapi formulir di bawah untuk menerbitkan kode resi digital instan dan terhubung langsung dengan tim operasional JS Express.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Interactive Booking Form -->
+        <div class="lg:col-span-7 glass-obsidian rounded-3xl p-6 sm:p-8 lg:p-10 shadow-gold-sm">
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+            
+            <!-- Pengirim Section -->
+            <div>
+              <h3 class="font-display font-bold text-base text-gold-light flex items-center gap-2 mb-4">
+                <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light text-xs flex items-center justify-center font-extrabold">1</span>
+                <span>Data Pengirim</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="book-sender-name" class="block text-xs text-gray-400 mb-1.5">Nama Pengirim *</label>
+                  <input id="book-sender-name" type="text" required placeholder="Nama Anda / Toko" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="book-sender-wa" class="block text-xs text-gray-400 mb-1.5">No. WhatsApp *</label>
+                  <input id="book-sender-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="book-origin" class="block text-xs text-gray-400 mb-1.5">Kota Asal *</label>
+                  <select id="book-origin" onchange="updateBookingLiveEstimate()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                    <option value="Jakarta" selected>DKI Jakarta</option>
+                    <option value="Bogor">Bogor</option>
+                    <option value="Depok">Depok</option>
+                    <option value="Tangerang">Tangerang</option>
+                    <option value="Bekasi">Bekasi</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Yogyakarta">Yogyakarta</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Denpasar">Denpasar</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Makassar">Makassar</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Penerima Section -->
+            <div class="pt-4 border-t border-white/10">
+              <h3 class="font-display font-bold text-base text-gold-light flex items-center gap-2 mb-4">
+                <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light text-xs flex items-center justify-center font-extrabold">2</span>
+                <span>Data Penerima</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="book-receiver-name" class="block text-xs text-gray-400 mb-1.5">Nama Penerima *</label>
+                  <input id="book-receiver-name" type="text" required placeholder="Nama Lengkap Penerima" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="book-dest" class="block text-xs text-gray-400 mb-1.5">Kota Tujuan *</label>
+                  <select id="book-dest" onchange="updateBookingLiveEstimate()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                    <option value="Jakarta">DKI Jakarta</option>
+                    <option value="Bogor">Bogor</option>
+                    <option value="Depok">Depok</option>
+                    <option value="Tangerang">Tangerang</option>
+                    <option value="Bekasi">Bekasi</option>
+                    <option value="Bandung" selected>Bandung</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Yogyakarta">Yogyakarta</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Denpasar">Denpasar</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Makassar">Makassar</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Paket Section -->
+            <div class="pt-4 border-t border-white/10">
+              <h3 class="font-display font-bold text-base text-gold-light flex items-center gap-2 mb-4">
+                <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light text-xs flex items-center justify-center font-extrabold">3</span>
+                <span>Detail Paket & Layanan</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="book-service" class="block text-xs text-gray-400 mb-1.5">Jenis Layanan *</label>
+                  <select id="book-service" onchange="updateBookingLiveEstimate()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                    <option value="JS Kilat Same-Day">JS Kilat (Same-Day / Next-Day)</option>
+                    <option value="JS Reguler Terpercaya" selected>JS Reguler Terpercaya</option>
+                    <option value="JS Kargo & Pergudangan">JS Kargo & Pergudangan</option>
+                    <option value="JS Mitra Bisnis & UMKM">JS Mitra Bisnis & UMKM</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="book-weight" class="block text-xs text-gray-400 mb-1.5">Berat Paket (Kg) *</label>
+                  <input id="book-weight" type="number" min="1" max="500" value="2" required oninput="updateBookingLiveEstimate()" class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Cost Preview Banner inside Form -->
+            <div class="bg-obsidian/90 border border-gold/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs text-gray-400">Estimasi Biaya Pengiriman:</span>
+                <div id="book-live-price" class="font-display font-extrabold text-2xl text-gold-gradient">Rp 26.000</div>
+              </div>
+              <div class="text-xs text-gold-pale bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/25">
+                ✓ Gratis Penjemputan Kurir JS Express
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-gold-gradient text-obsidian font-display font-extrabold text-base sm:text-lg py-4 rounded-2xl shadow-gold-md hover:shadow-gold-lg transition-all transform hover:-translate-y-0.5"
+            >
+              Buat Resi Digital & Konfirmasi Pengiriman
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Side: Digital Resi / Waybill Output Card -->
+        <div class="lg:col-span-5">
+          <div id="digital-resi-card" class="glass-obsidian rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-gold-md relative overflow-hidden">
+            <!-- Watermark Emblem -->
+            <div class="flex items-center justify-between border-b border-gold/25 pb-5 mb-5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-light">E-WAYBILL RESMI • www.jseexpress.com</span>
+                <h3 class="font-display font-extrabold text-xl text-white mt-0.5">Resi Digital JS Express</h3>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold shrink-0">
+                SIAP PICK-UP
+              </div>
+            </div>
+
+            <!-- Tracking Code Box -->
+            <div class="bg-obsidian rounded-2xl p-4 border border-gold/30 mb-5 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] text-gray-400 uppercase tracking-wider">Nomor Resi Pengiriman</span>
+                <div id="resi-output-code" class="font-display font-extrabold text-xl sm:text-2xl text-gold-gradient tracking-wide mt-0.5">
+                  JSE-2026-9501
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="copyResiCode()"
+                class="px-3.5 py-2 rounded-xl bg-charcoal hover:bg-gold hover:text-obsidian border border-gold/40 text-gold-light text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Salin</span>
+              </button>
+            </div>
+
+            <!-- Summary Details -->
+            <div class="space-y-3 text-sm mb-6">
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <span class="text-gray-400">Pengirim</span>
+                <span id="resi-output-sender" class="font-semibold text-white text-right">Mitra UMKM Jakarta (Jakarta)</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <span class="text-gray-400">Penerima</span>
+                <span id="resi-output-receiver" class="font-semibold text-white text-right">Pelanggan Setia (Bandung)</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-white/5">
+                <span class="text-gray-400">Layanan & Berat</span>
+                <span id="resi-output-service" class="font-semibold text-gold-light text-right">JS Reguler Terpercaya (2 Kg)</span>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="text-gray-400">Total Ongkir</span>
+                <span id="resi-output-price" class="font-display font-extrabold text-base text-white">Rp 26.000</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Direct WhatsApp & Track Live -->
+            <div class="space-y-3">
+              <a
+                id="whatsapp-order-btn"
+                href="https://wa.me/6287873876864?text=Halo%20JS%20Express%2C%20saya%20ingin%20konfirmasi%20pengiriman%20paket."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-lg"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Kirim Order via WhatsApp (087873876864)</span>
+              </a>
+
+              <button
+                type="button"
+                onclick="trackGeneratedResi()"
+                class="w-full flex items-center justify-center gap-2 bg-charcoal hover:bg-charcoalLight text-gold-light border border-gold/35 font-display font-bold text-xs py-3 rounded-xl transition-all"
+              >
+                <span>Pantau Resi Ini di Sistem Pelacakan ↑</span>
+              </button>
+
+              <p class="text-center text-[11px] text-gray-400 pt-2 border-t border-white/10">
+                Verifikasi keaslian resi resmi hanya melalui <strong class="text-gold-light">www.jseexpress.com</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. BANNER APLIKASI MOBILE (Google Play & App Store Badges)
+       ========================================================= -->
+  <section class="py-14 sm:py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl bg-gradient-to-r from-charcoal via-obsidian to-charcoal border border-gold/40 p-8 sm:p-12 overflow-hidden shadow-gold-md">
+        <!-- Decorative Gold Glow -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="text-center lg:text-left max-w-2xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-2">
+              APLIKASI MOBILE JS EXPRESS
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+              Kirim & Lacak Paket dalam <span class="text-gold-gradient">Satu Genggaman</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 mt-3">
+              Nikmati notifikasi kurir real-time, panggil pick-up instan, dan kelola pengiriman bisnis Anda kapan saja melalui aplikasi resmi JS Express.
+            </p>
+          </div>
+
+          <!-- Store Badges -->
+          <div class="flex flex-wrap items-center justify-center gap-4 shrink-0">
+            <!-- Google Play Button -->
+            <button
+              type="button"
+              onclick="showToast('Aplikasi JS Express untuk Android (Google Play) siap diunduh! Versi 2.6.0', 'gold')"
+              class="flex items-center gap-3.5 bg-obsidian hover:bg-charcoalLight border border-white/25 hover:border-gold px-5 py-3.5 rounded-2xl transition-all shadow-lg group"
+            >
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"/>
+                <path fill="#34A853" d="M16.296 14.505l-2.504-2.505 2.504-2.505 3.164 1.805c.72.41.72 1.08 0 1.49l-3.164 1.715z"/>
+                <path fill="#FBBC05" d="M3.609 22.186L13.792 12l2.504 2.505-11.57 6.597c-.43.245-.86.224-1.117.084z"/>
+                <path fill="#EA4335" d="M16.296 9.495L13.792 12 3.609 1.814c.257-.14.687-.161 1.117.084l11.57 7.597z"/>
+              </svg>
+              <div class="text-left">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400">GET IT ON</span>
+                <span class="block font-display font-bold text-base text-white group-hover:text-gold-light transition-colors">Google Play</span>
+              </div>
+            </button>
+
+            <!-- App Store Button -->
+            <button
+              type="button"
+              onclick="showToast('Aplikasi JS Express untuk iOS (App Store) siap diunduh! Versi 2.6.0', 'gold')"
+              class="flex items-center gap-3.5 bg-obsidian hover:bg-charcoalLight border border-white/25 hover:border-gold px-5 py-3.5 rounded-2xl transition-all shadow-lg group"
+            >
+              <svg class="w-7 h-7 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <div class="text-left">
+                <span class="block text-[10px] tracking-wider text-gray-400">Download on the</span>
+                <span class="block font-display font-bold text-base text-white group-hover:text-gold-light transition-colors">App Store</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FOOTER
+       ========================================================= -->
+  <footer class="bg-obsidian border-t border-gold/25 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <svg class="w-10 h-11 shrink-0" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="footerGoldGrad" x1="10" y1="5" x2="110" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F8DF8B" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#B0841C" />
+                </linearGradient>
+              </defs>
+              <circle cx="28" cy="24" r="9.5" fill="url(#footerGoldGrad)" />
+              <circle cx="92" cy="24" r="9.5" fill="url(#footerGoldGrad)" />
+              <path d="M12 36L31 44V88L60 105L89 88V44L108 36V99L60 127L12 99V36Z" fill="url(#footerGoldGrad)" />
+              <path d="M60 6C42 22 33 44 33 70V84L60 99L87 84V70C87 62 86 55 84 48L59 73L42 56L51 47L59 55L78 36C73 24 67 14 60 6ZM60 24C64 30 67 36 69 42L59 52L46 39C49 33 54 28 60 24ZM45 66L59 80L75 64V76L60 85L45 76V66Z" fill="url(#footerGoldGrad)" />
+            </svg>
+            <div>
+              <span class="font-display font-extrabold text-xl text-gold-gradient block leading-none">JS EXPRESS</span>
+              <span class="text-[10px] font-semibold tracking-[0.28em] text-gold/80 block mt-1">SINCE 2026</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+            Jasa ekspedisi pengangkutan dan pergudangan terpercaya dengan komitmen integritas personal Juliana Sigit. Mengantar setiap paket dengan cepat, aman, dan berstandar kualitas emas.
+          </p>
+          <p class="font-display font-bold text-sm text-gold-light mt-4">
+            “Kirim Cepat, Sampai Selamat”
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Navigasi Cepat</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#beranda" class="hover:text-gold-light transition-colors">Beranda Utama</a></li>
+            <li><a href="#cek-resi" class="hover:text-gold-light transition-colors">Lacak Resi & Cek Ongkir</a></li>
+            <li><a href="#layanan" class="hover:text-gold-light transition-colors">Layanan Pengangkutan & Gudang</a></li>
+            <li><a href="#filosofi" class="hover:text-gold-light transition-colors">Filosofi & Makna Logo</a></li>
+            <li><a href="#pesan" class="hover:text-gold-light transition-colors">Pesan Pengiriman Sekarang</a></li>
+          </ul>
+        </div>
+
+        <!-- Official Contact -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Hubungi Kami</h4>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li>
+              <a href="https://www.jseexpress.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-gold-light transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+                <span class="font-semibold text-gold-light">www.jseexpress.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/6287873876864" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-gold-light transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+                <span class="font-semibold">087873876864</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/jsexpress.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-gold-light transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </span>
+                <span class="font-semibold">@jsexpress.id</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 JS Express (<a href="https://www.jseexpress.com" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline">www.jseexpress.com</a>) — Kirim Cepat, Sampai Selamat</p>
+        <p class="text-gray-500">Pengangkutan & Pergudangan Terpercaya • Integritas Juliana Sigit</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVE LOGIC, TRACKING, ONGKIR & BOOKING
+       ========================================================= -->
+  <script>
+    /**
+     * 1. MOBILE NAVIGATION TOGGLE
+     */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    /**
+     * 2. CUSTOM TOAST NOTIFICATION SYSTEM (NO alert() USED)
+     */
+    function showToast(message, type = 'gold') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-3 bg-charcoal border border-gold/60 text-white px-4 py-3.5 rounded-2xl shadow-gold-md transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-gold-light'} shrink-0"></span>
+        <p class="text-xs sm:text-sm font-medium text-gray-100">${message}</p>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    /**
+     * 3. TRACKING DATABASE & LIVE TIMELINE RENDERER
+     */
+    const trackingDatabase = {
+      'JSE-2026-8891': {
+        resi: 'JSE-2026-8891',
+        service: 'JS Kilat (Same-Day)',
+        origin: 'DKI Jakarta',
+        destination: 'Bandung',
+        sender: 'PT Nusantara Kreatif',
+        receiver: 'Rizky Pratama',
+        courier: 'Andi Saputra (Verified Everyday Hero)',
+        status: 'Dalam Pengantaran Kurir',
+        statusType: 'active',
+        safetyNote: 'Segel Emas Utuh • Suhu & Guncangan Terpantau Normal',
+        timeline: [
+          {
+            time: 'Hari Ini, 14:20 WIB',
+            title: 'Kurir JS Express Menuju Alamat Penerima',
+            desc: 'Paket dibawa oleh kurir Andi Saputra menuju titik tujuan di Bandung.',
+            done: true,
+            current: true
+          },
+          {
+            time: 'Hari Ini, 11:45 WIB',
+            title: 'Tiba di Hub Sortir Utama Bandung',
+            desc: 'Pemeriksaan kualitas segel emas selesai. Paket lolos verifikasi aman.',
+            done: true,
+            current: false
+          },
+          {
+            time: 'Hari Ini, 08:30 WIB',
+            title: 'Berangkat dari Gudang Transit Jakarta',
+            desc: 'Armada ekspres berangkat tepat waktu via jalur tol prioritas.',
+            done: true,
+            current: false
+          },
+          {
+            time: 'Hari Ini, 07:15 WIB',
+            title: 'Paket Dijemput (Pick-Up) dari Pengirim',
+            desc: 'Diterima dengan penuh tanggung jawab oleh tim JS Express Jakarta.',
+            done: true,
+            current: false
+          }
+        ]
+      },
+      'JSE-2026-4412': {
+        resi: 'JSE-2026-4412',
+        service: 'JS Reguler Terpercaya',
+        origin: 'Surabaya',
+        destination: 'DKI Jakarta',
+        sender: 'Toko Kopi Jatim',
+        receiver: 'Siti Rahmawati',
+        courier: 'Budi Santoso (Verified Everyday Hero)',
+        status: 'Paket Sampai Selamat',
+        statusType: 'delivered',
+        safetyNote: 'Diterima Langsung oleh Ybs • Kondisi 100% Sempurna',
+        timeline: [
+          {
+            time: 'Kemarin, 16:05 WIB',
+            title: 'Paket Diterima Selamat oleh Siti Rahmawati',
+            desc: 'Bukti serah terima digital terverifikasi. Terima kasih telah mempercayakan JS Express.',
+            done: true,
+            current: true
+          },
+          {
+            time: 'Kemarin, 13:10 WIB',
+            title: 'Dalam Pengantaran Akhir',
+            desc: 'Kurir Budi Santoso sedang menuju alamat penerima di Jakarta Selatan.',
+            done: true,
+            current: false
+          },
+          {
+            time: '2 Hari Lalu, 19:00 WIB',
+            title: 'Proses Pengangkutan Antar Kota',
+            desc: 'Armada kargo JS Express bergerak dari Hub Surabaya menuju Jakarta.',
+            done: true,
+            current: false
+          }
+        ]
+      },
+      'JSE-2026-7730': {
+        resi: 'JSE-2026-7730',
+        service: 'JS Kargo & Pergudangan',
+        origin: 'Bekasi',
+        destination: 'Semarang',
+        sender: 'CV Maju Bersama UMKM',
+        receiver: 'Gudang Distribusi Jateng',
+        courier: 'Armada Truk Wingbox JS-09',
+        status: 'Proses Muat Pergudangan',
+        statusType: 'active',
+        safetyNote: 'Palet Terkunci Rapi • Asuransi Kargo Aktif',
+        timeline: [
+          {
+            time: 'Hari Ini, 10:15 WIB',
+            title: 'Selesai Penyimpanan & Manifest di Gudang Bekasi',
+            desc: '35 Koli barang telah dipindai barcode dan siap diberangkatkan ke Semarang.',
+            done: true,
+            current: true
+          },
+          {
+            time: 'Hari Ini, 08:00 WIB',
+            title: 'Penjemputan Kargo Skala Besar',
+            desc: 'Tim pergudangan JS Express melakukan penimbangan dan verifikasi keamanan.',
+            done: true,
+            current: false
+          }
+        ]
+      }
+    };
+
+    function renderTrackingResult(code) {
+      const cleanCode = code.trim().toUpperCase();
+      const container = document.getElementById('tracking-result-container');
+      const data = trackingDatabase[cleanCode];
+
+      if (!data) {
+        container.innerHTML = `
+          <div class="bg-obsidian/90 border border-amber-500/40 rounded-2xl p-6 text-center">
+            <p class="font-display font-bold text-lg text-gold-light">Nomor Resi "${cleanCode}" Belum Terdaftar</p>
+            <p class="text-sm text-gray-400 mt-1">Silakan periksa kembali kode resi Anda atau klik salah satu contoh resi di atas (<strong class="text-white">JSE-2026-8891</strong>).</p>
+          </div>
+        `;
+        return;
+      }
+
+      const badgeClass = data.statusType === 'delivered'
+        ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+        : 'bg-gold/15 border-gold/40 text-gold-light';
+
+      const timelineHtml = data.timeline.map((item) => `
+        <div class="relative pl-8 pb-6 last:pb-0 border-l-2 ${item.current ? 'border-gold' : 'border-gray-700'}">
+          <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full ${item.current ? 'bg-gold-gradient ring-4 ring-gold/25' : 'bg-charcoal border-2 border-gold/60'}"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <h4 class="font-display font-bold text-sm sm:text-base ${item.current ? 'text-gold-light' : 'text-white'}">${item.title}</h4>
+            <span class="text-xs font-medium text-gray-400">${item.time}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="bg-obsidian/90 rounded-2xl p-6 border border-gold/30">
+          <!-- Top Summary -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-display font-extrabold text-xl text-white">${data.resi}</span>
+                <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeClass}">${data.status}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-white/5 text-gold-pale border border-gold/25">www.jseexpress.com</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1.5">
+                Layanan: <strong class="text-gold-pale">${data.service}</strong> • Rute: <strong class="text-white">${data.origin} → ${data.destination}</strong>
+              </p>
+            </div>
+            <div class="bg-charcoal px-4 py-2.5 rounded-xl border border-gold/25 text-xs">
+              <span class="text-gray-400 block">Status Keamanan:</span>
+              <span class="text-emerald-300 font-semibold">✓ ${data.safetyNote}</span>
+            </div>
+          </div>
+
+          <!-- Sender / Receiver / Courier Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-b border-white/10 text-xs">
+            <div>
+              <span class="text-gray-400 block">Pengirim</span>
+              <strong class="text-white text-sm mt-0.5 block">${data.sender}</strong>
+            </div>
+            <div>
+              <span class="text-gray-400 block">Penerima</span>
+              <strong class="text-white text-sm mt-0.5 block">${data.receiver}</strong>
+            </div>
+            <div>
+              <span class="text-gray-400 block">Kurir / Armada Bertugas</span>
+              <strong class="text-gold-light text-sm mt-0.5 block">${data.courier}</strong>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="pt-6">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-5">Riwayat Perjalanan Paket</h4>
+            <div class="ml-2">
+              ${timelineHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTrackSubmit(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('tracking-input').value;
+      renderTrackingResult(inputVal);
+      showToast(`Menampilkan status pelacakan untuk ${inputVal.toUpperCase()}`, 'gold');
+    }
+
+    function loadSampleTracking(code) {
+      document.getElementById('tracking-input').value = code;
+      renderTrackingResult(code);
+    }
+
+    function handleHeroQuickTrack(e) {
+      e.preventDefault();
+      const heroVal = document.getElementById('hero-resi-input').value.trim() || 'JSE-2026-8891';
+      switchUtilityTab('resi');
+      document.getElementById('tracking-input').value = heroVal;
+      renderTrackingResult(heroVal);
+      document.getElementById('cek-resi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToTracker() {
+      switchUtilityTab('resi');
+      document.getElementById('cek-resi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * 4. UTILITY TABS & ONGKIR CALCULATOR
+     */
+    function switchUtilityTab(tabName) {
+      const btnResi = document.getElementById('tab-btn-resi');
+      const btnOngkir = document.getElementById('tab-btn-ongkir');
+      const panelResi = document.getElementById('tab-panel-resi');
+      const panelOngkir = document.getElementById('tab-panel-ongkir');
+
+      if (tabName === 'resi') {
+        btnResi.className = 'flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-gold text-gold-light bg-charcoal/80';
+        btnOngkir.className = 'flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-transparent text-gray-400 hover:text-white';
+        panelResi.classList.remove('hidden');
+        panelOngkir.classList.add('hidden');
+      } else {
+        btnOngkir.className = 'flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-gold text-gold-light bg-charcoal/80';
+        btnResi.className = 'flex items-center justify-center gap-2.5 py-4 sm:py-5 px-4 font-display font-bold text-sm sm:text-base transition-all border-b-2 border-transparent text-gray-400 hover:text-white';
+        panelOngkir.classList.remove('hidden');
+        panelResi.classList.add('hidden');
+        calculateOngkir();
+      }
+    }
+
+    // Zone index for realistic Indonesian shipping tariff simulation
+    const cityZoneIndex = {
+      'Jakarta': 1, 'Bogor': 1, 'Depok': 1, 'Tangerang': 1, 'Bekasi': 1,
+      'Bandung': 2,
+      'Semarang': 3, 'Yogyakarta': 3,
+      'Surabaya': 4,
+      'Denpasar': 5,
+      'Medan': 6,
+      'Makassar': 7
+    };
+
+    const serviceConfig = {
+      'JS Kilat Same-Day': { multiplier: 1.65, eta: '4 – 24 Jam (Prioritas)' },
+      'JS Reguler Terpercaya': { multiplier: 1.0, eta: '1 – 2 Hari Kerja' },
+      'JS Kargo & Pergudangan': { multiplier: 0.75, eta: '2 – 4 Hari Kerja' },
+      'JS Mitra Bisnis & UMKM': { multiplier: 0.9, eta: '1 – 2 Hari (Gratis Pick-Up)' }
+    };
+
+    function computeTariff(origin, dest, weight, service) {
+      const z1 = cityZoneIndex[origin] || 1;
+      const z2 = cityZoneIndex[dest] || 2;
+      const distanceFactor = Math.abs(z1 - z2);
+      const basePerKg = distanceFactor === 0 ? 9000 : 11000 + (distanceFactor * 3500);
+      const safeWeight = Math.max(1, parseInt(weight, 10) || 1);
+      const mult = (serviceConfig[service] && serviceConfig[service].multiplier) || 1.0;
+      const rawTotal = Math.round((basePerKg * safeWeight * mult) / 1000) * 1000;
+      return rawTotal;
+    }
+
+    function formatRupiah(amount) {
+      return 'Rp ' + amount.toLocaleString('id-ID');
+    }
+
+    function adjustOngkirWeight(delta) {
+      const input = document.getElementById('ongkir-weight');
+      const nextVal = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      input.value = nextVal;
+      calculateOngkir();
+    }
+
+    function calculateOngkir() {
+      const origin = document.getElementById('ongkir-origin').value;
+      const dest = document.getElementById('ongkir-dest').value;
+      const weight = document.getElementById('ongkir-weight').value;
+      const service = document.getElementById('ongkir-service').value;
+
+      const total = computeTariff(origin, dest, weight, service);
+      const eta = serviceConfig[service]?.eta || '1 – 2 Hari Kerja';
+
+      document.getElementById('ongkir-badge-route').textContent = `${origin} → ${dest}`;
+      document.getElementById('ongkir-price-display').textContent = formatRupiah(total);
+      document.getElementById('ongkir-service-label').textContent = service;
+      document.getElementById('ongkir-eta-label').textContent = eta;
+    }
+
+    function transferOngkirToBooking() {
+      const origin = document.getElementById('ongkir-origin').value;
+      const dest = document.getElementById('ongkir-dest').value;
+      const weight = document.getElementById('ongkir-weight').value;
+      const service = document.getElementById('ongkir-service').value;
+
+      document.getElementById('book-origin').value = origin;
+      document.getElementById('book-dest').value = dest;
+      document.getElementById('book-weight').value = weight;
+      document.getElementById('book-service').value = service;
+      updateBookingLiveEstimate();
+
+      document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+      showToast('Data rute & tarif berhasil disalin ke formulir pemesanan!', 'success');
+    }
+
+    function selectServiceForBooking(serviceName) {
+      document.getElementById('book-service').value = serviceName;
+      updateBookingLiveEstimate();
+      document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Layanan "${serviceName}" dipilih untuk pemesanan.`, 'gold');
+    }
+
+    /**
+     * 5. INTERACTIVE LOGO ANATOMY HIGHLIGHTER
+     */
+    function highlightLogoPart(part, clickedBtn) {
+      const humans = document.getElementById('logo-part-humans');
+      const shield = document.getElementById('logo-part-shield');
+      const check = document.getElementById('logo-part-check');
+
+      // Reset classes & opacity
+      [humans, shield, check].forEach(el => {
+        el.classList.remove('logo-highlight-active');
+        el.style.opacity = part === 'all' ? '1' : '0.3';
+      });
+
+      if (part === 'humans') {
+        humans.style.opacity = '1';
+        humans.classList.add('logo-highlight-active');
+      } else if (part === 'shield') {
+        shield.style.opacity = '1';
+        shield.classList.add('logo-highlight-active');
+      } else if (part === 'check') {
+        check.style.opacity = '1';
+        check.classList.add('logo-highlight-active');
+      } else {
+        [humans, shield, check].forEach(el => el.classList.add('logo-highlight-active'));
+      }
+
+      // Update active button styling
+      document.querySelectorAll('.logo-anatomy-btn').forEach(btn => {
+        btn.classList.remove('border-2', 'border-gold', 'shadow-gold-sm', 'bg-charcoal');
+        btn.classList.add('border', 'border-gold/25', 'bg-charcoal/70');
+      });
+      clickedBtn.classList.remove('border', 'border-gold/25', 'bg-charcoal/70');
+      clickedBtn.classList.add('border-2', 'border-gold', 'shadow-gold-sm', 'bg-charcoal');
+    }
+
+    /**
+     * 6. BOOKING FORM & INSTANT DIGITAL WAYBILL GENERATOR
+     */
+    function updateBookingLiveEstimate() {
+      const origin = document.getElementById('book-origin').value;
+      const dest = document.getElementById('book-dest').value;
+      const weight = document.getElementById('book-weight').value;
+      const service = document.getElementById('book-service').value;
+      const total = computeTariff(origin, dest, weight, service);
+      document.getElementById('book-live-price').textContent = formatRupiah(total);
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+
+      const senderName = document.getElementById('book-sender-name').value.trim();
+      const senderWa = document.getElementById('book-sender-wa').value.trim();
+      const origin = document.getElementById('book-origin').value;
+      const receiverName = document.getElementById('book-receiver-name').value.trim();
+      const dest = document.getElementById('book-dest').value;
+      const service = document.getElementById('book-service').value;
+      const weight = Math.max(1, parseInt(document.getElementById('book-weight').value, 10) || 1);
+
+      const totalPrice = computeTariff(origin, dest, weight, service);
+      const formattedPrice = formatRupiah(totalPrice);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const generatedResi = `JSE-2026-${randomNum}`;
+
+      // Update Digital Resi Card
+      document.getElementById('resi-output-code').textContent = generatedResi;
+      document.getElementById('resi-output-sender').textContent = `${senderName} (${origin})`;
+      document.getElementById('resi-output-receiver').textContent = `${receiverName} (${dest})`;
+      document.getElementById('resi-output-service').textContent = `${service} (${weight} Kg)`;
+      document.getElementById('resi-output-price').textContent = formattedPrice;
+
+      // Register newly created resi into live trackingDatabase
+      trackingDatabase[generatedResi] = {
+        resi: generatedResi,
+        service: service,
+        origin: origin,
+        destination: dest,
+        sender: senderName,
+        receiver: receiverName,
+        courier: 'Penugasan Kurir Pick-Up Otomatis',
+        status: 'Menunggu Penjemputan Kurir',
+        statusType: 'active',
+        safetyNote: 'Order Terdaftar • Standar Proteksi Emas JS Express',
+        timeline: [
+          {
+            time: 'Baru Saja',
+            title: 'Resi Digital Diterbitkan & Menunggu Pick-Up',
+            desc: `Permintaan penjemputan paket dari ${senderName} (${origin}) tujuan ${receiverName} (${dest}) telah masuk sistem.`,
+            done: true,
+            current: true
+          }
+        ]
+      };
+
+      // Build WhatsApp Direct Message Link to Official Number 087873876864
+      const waMessage = [
+        `Halo *JS EXPRESS* (www.jseexpress.com)! Saya ingin konfirmasi pesanan pengiriman:`,
+        `• *No. Resi:* ${generatedResi}`,
+        `• *Pengirim:* ${senderName} (${senderWa}) - ${origin}`,
+        `• *Penerima:* ${receiverName} - ${dest}`,
+        `• *Layanan:* ${service} (${weight} Kg)`,
+        `• *Estimasi Tarif:* ${formattedPrice}`,
+        `• *Cek Resi Resmi:* https://www.jseexpress.com`,
+        `Mohon segera diproses penjemputannya. Terima kasih!`
+      ].join('\n');
+
+      const waBtn = document.getElementById('whatsapp-order-btn');
+      waBtn.href = `https://wa.me/6287873876864?text=${encodeURIComponent(waMessage)}`;
+
+      showToast(`Resi Digital ${generatedResi} berhasil diterbitkan!`, 'success');
+    }
+
+    /**
+     * 7. COPY RESI USING document.execCommand('copy') (iFrame Safe)
+     */
+    function copyResiCode() {
+      const code = document.getElementById('resi-output-code').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = code;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Kode Resi ${code} berhasil disalin ke clipboard!`, 'gold');
+      } catch (err) {
+        showToast(`Kode Resi Anda: ${code}`, 'gold');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function trackGeneratedResi() {
+      const code = document.getElementById('resi-output-code').textContent.trim();
+      switchUtilityTab('resi');
+      document.getElementById('tracking-input').value = code;
+      renderTrackingResult(code);
+      document.getElementById('cek-resi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize default tracking & ongkir views on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTrackingResult('JSE-2026-8891');
+      calculateOngkir();
+      updateBookingLiveEstimate();
+    });
+  </script>
+</body>
+</html>
